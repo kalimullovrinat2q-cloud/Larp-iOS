@@ -101,6 +101,11 @@ struct ContentView: View {
 
     private func fetchSignedProfile() {
         guard !fetchingProfile else { return }
+        if !mgr.profileReady {
+            offsets_init()
+            mgr.profileReady = lara_profile_ready()
+        }
+        if mgr.profileReady { return }
         fetchingProfile = true
         RemoteProfileUpdater.shared.refreshProfile { ok, status in
             DispatchQueue.main.async {
